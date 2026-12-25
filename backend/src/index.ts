@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from './lib/prisma.js';
+import { authRouter } from './routes/auth.js';
 
 const app = express();
-const prisma = new PrismaClient();
 const port = Number(process.env.PORT) || 4000;
 
 app.use(cors({ origin: 'http://localhost:5173' }));
@@ -19,6 +19,8 @@ app.get('/api/health', async (_req, res) => {
     res.status(500).json({ status: 'error', database: 'disconnected' });
   }
 });
+
+app.use('/api/auth', authRouter);
 
 app.listen(port, () => {
   console.log(`Backend listening on http://localhost:${port}`);
